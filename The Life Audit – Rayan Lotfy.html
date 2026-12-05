@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Life Audit – Rayan Lotfy</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F0E7;--card:#fffaf2;--bur:#713044;--yel:#F4E8AD;--pink:#DFBEC5;--br:#59443F;--line:#e3d6c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f1f;--card:#352828;--bur:#DFBEC5;--yel:#5b4f2a;--pink:#713044;--br:#f0e4d6;--line:#51403c}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--br);font:17px/1.9 Tajawal,Tahoma,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Amiri,'Times New Roman',serif;color:var(--bur);line-height:1.5;margin:.3em 0}
+h1{font-size:2.3rem}h2{font-size:1.7rem}h3{font-size:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 6px 18px rgba(89,68,63,.08);animation:in .4s ease both;background-image:repeating-linear-gradient(transparent 0 34px,rgba(223,190,197,.18) 34px 35px)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--bur);border-radius:9px;transition:width .4s}
+.tag{font-size:.85rem;opacity:.75}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.sc button{aspect-ratio:1.3;border:1.5px solid var(--pink);background:transparent;color:var(--br);border-radius:14px;font:700 1.15rem Tajawal;cursor:pointer;transition:.2s}
+.sc button.on{background:var(--bur);color:#fff;border-color:var(--bur);transform:scale(1.06)}
+@media(min-width:560px){.sc{grid-template-columns:repeat(10,1fr)}.sc button{aspect-ratio:1}}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--br);font:inherit;resize:vertical}
+textarea{min-height:96px}textarea:focus,input:focus{outline:2px solid var(--pink)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+.btn{border:0;border-radius:999px;padding:11px 26px;font:700 1rem Tajawal;cursor:pointer;background:var(--bur);color:#fff}
+.btn.s{background:transparent;color:var(--bur);border:1.5px solid var(--bur)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid var(--pink);background:transparent;color:var(--br);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}.chip.on{background:var(--yel);border-color:var(--bur);color:#3b2a27}
+.err{color:#b3261e;font-weight:700;margin-top:8px}
+.note{background:var(--yel);color:#3b2a27;border-radius:14px;padding:10px 14px;font-size:.92rem;margin:12px 0}
+.row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0}
+.mini{border-right:4px solid var(--pink);padding:2px 14px;margin:12px 0}
+ul{padding-inline-start:20px}
+.modal{background:var(--yel);color:#3b2a27;border-radius:16px;padding:16px;margin:12px 0}
+@media print{body{background:#fff;color:#000}.no-print,.nav{display:none!important}.card{box-shadow:none;background:#fff;break-inside:avoid}}
+</style>
+</head>
+<body><div class="wrap" id="app"></div>
+<script>
+const C=[
+{n:'الصحة والعافية',e:'🌿',b:['هل حاسة إنك بتدي جسمك الراحة والاهتمام اللي محتاجه؟','إيه أكتر حاجة بتأثر على طاقتك خلال اليوم؟'],lo:'إيه أكتر حاجة في صحتك محتاجة اهتمام، ومين ممكن يساعدك فيها؟',mi:'إيه عادة صغيرة ممكن تساعدك تحسي بصحة أفضل؟',hi:'إيه العادات اللي بتحافظي عليها وعايزة تكمليها؟',a:'اشربي كوباية مية أول ما تصحي، وامشي ١٠ دقايق النهارده.'},
+{n:'الراحة النفسية والعاطفية',e:'🫖',b:['هل بتدي لنفسك مساحة ترتاحي من غير إحساس بالذنب؟','إيه أكتر حاجة بتسببلك ضغط الفترة دي؟'],lo:'لو قلبك يقدر يتكلم دلوقتي، كان هيقول إيه؟ ومين ممكن تحكيله؟',mi:'إيه الحاجات اللي بتساعدك ترجعي لتوازنك؟',hi:'إيه اللي بيخليكي مرتاحة نفسياً، وإزاي تحافظي عليه؟',a:'خدي ٥ دقايق من غير موبايل واكتبي إحساسك في جملة واحدة.'},
+{n:'الدراسة والشغل والمستقبل المهني',e:'🧭',b:['هل حاسة إنك ماشية في الاتجاه اللي نفسك فيه؟','إيه المهارة أو الفرصة اللي نفسك تشتغلي عليها؟'],lo:'إيه اللي موقفك من الخطوة الجاية؟',mi:'إيه خطوة واضحة ممكن تقرّبك من اللي نفسك فيه؟',hi:'إيه اللي بيخليكي مبسوطة في شغلك أو دراستك؟',a:'اكتبي أصغر خطوة جاية وحددي ليها ميعاد في الأسبوع ده.'},
+{n:'الفلوس والاستقرار المادي',e:'🪙',b:['هل عندك إحساس بالسيطرة على مصاريفك؟','هل في أهداف مالية نفسك توصليلها؟'],lo:'إيه أكتر حاجة بتقلقك في موضوع الفلوس؟',mi:'إيه أكتر حاجة محتاجة تتغير في طريقة تعاملك مع الفلوس؟',hi:'إيه عادة مالية ماشية معاكي وعايزة تحافظي عليها؟',a:'سجّلي مصاريف النهارده في ورقة، من غير أي حكم على نفسك.'},
+{n:'العلاقات والحياة الاجتماعية',e:'🫶',b:['هل حاسة إنك محاطة بناس بيدعموكي وبيفهموكي؟','هل في علاقات بتديكي طاقة، وعلاقات بتستنزفك؟'],lo:'هل محتاجة تقربي من ناس أكتر، ولا محتاجة مساحة لنفسك؟',mi:'مين الشخص اللي نفسك تقضي معاه وقت أكتر؟',hi:'مين الناس اللي بيفرقوا معاكي، وإزاي توصليلهم ده؟',a:'ابعتي رسالة قصيرة لحد بتحبيه من غير سبب.'},
+{n:'التطور الشخصي',e:'🌱',b:['هل حاسة إنك بتتعلمي أو بتتطوري في حاجة تهمك؟','إيه حاجة نفسك تجربيها أو تتعلميها؟'],lo:'هل في حاجة مأجلاها رغم إنها مهمة بالنسبالك؟',mi:'إيه أصغر خطوة ممكن تخليكي تبدأي؟',hi:'إيه اللي اتعلمتيه مؤخراً وفرحك؟',a:'خصصي ١٥ دقيقة الأسبوع ده لحاجة نفسك تتعلميها.'},
+{n:'نمط الحياة والبيئة المحيطة',e:'🏡',b:['هل روتين يومك مناسب لاحتياجاتك؟','هل المكان اللي بتعيشي فيه بيساعدك تحسي بالراحة؟'],lo:'إيه الحاجة اللي في يومك بتاخد منك أكتر ما بتديكي؟',mi:'إيه تغيير بسيط ممكن يخلي يومك أحسن؟',hi:'إيه في يومك أو مكانك بيريحك وعايزة تحافظي عليه؟',a:'رتبي ركن واحد بس في أوضتك النهارده.'},
+{n:'المتعة والتجارب والحاجات اللي بتفرحني',e:'🎈',b:['إمتى آخر مرة عملتي حاجة لمجرد إنها بتفرحك؟','هل بتدي لنفسك وقت للهوايات والتجارب الجديدة؟'],lo:'إيه حاجة كانت بتفرحك زمان وبعدتي عنها؟',mi:'إيه تجربة نفسك تعيشيها قريب؟',hi:'إيه اللحظات اللي بتفرحك، وإزاي تعمليلها مكان أكتر؟',a:'اعملي النهارده حاجة صغيرة لمجرد إنها بتفرحك.'}];
+const OP={lo:['{n} شكله تقيل عليكي دلوقتي، وده مش معناه إنك مقصّرة؛ معناه إن في احتياج محتاج حنية.','الرقم ده بيقول إن الجانب ده مرهق ليكي الفترة دي، وده إحساس مفهوم ومحترم.'],mi:['في أساس كويس في {n}، وفي مساحة تتحسن بخطوات واقعية.','إنتِ في النص: مش وحش ومش اللي نفسك فيه، ودي نقطة كويسة تبدأي منها.'],hi:['واضح إن {n} مصدر راحة ليكي دلوقتي، والمهم تحافظي عليه.','جميل إنك راضية عن الجانب ده، وده يستاهل تقدير.']};
+const TH=[
+[/تعب|طاق|ارهاق|نوم|مرهق|اجهاد/,'كلامك بيوضح إن الطاقة والتعب مأثرين، فمش لازم تضغطي على نفسك؛ ابدأي بحاجة تناسب طاقتك الحالية.','اختاري حاجة تاخد ٥ دقايق بس وتناسب طاقتك؛ الاستمرار أهم من الحجم.'],
+[/وقت|مشغول|زحم|جدول/,'واضح إن الوقت والزحمة بياخدوا منك مساحة.','احجزي ١٥ دقيقة في اليوم باسمك، وعاملها كميعاد مش بيتلغي.'],
+[/فلوس|مصاريف|ديون|مرتب|دخل|غلا|ادخار/,'موضوع الفلوس حاضر في كلامك، وبيأثر على إحساسك بالأمان.','اكتبي رقمين بس: اللي داخل واللي خارج الشهر ده.'],
+[/قلق|توتر|ضغط|خوف|حزن|زهق|خنق/,'ظاهر إن في توتر أو قلق شايلاه.','جربي ٣ أنفاس بطيئة قبل ما تكملي في أي حاجة بتقلقك.'],
+[/وحد|ناس|اصحاب|صحاب|اهل|دعم/,'بتتكلمي عن الناس والقرب، يعني الاتصال الإنساني مهم ليكي.','كلمي شخص واحد بتحسي معاه بالأمان الأسبوع ده.'],
+[/اجل|كسل|استمرار|دافع|حماس|بسوف/,'في حاجة مأجلة أو صعب تكمليها، وده بيحصل كتير لما الخطوة تبقى كبيرة.','قسّمي الحاجة لأصغر خطوة ممكنة وابدأي فيها ٥ دقايق بس.'],
+[/روتين|تنظيم|فوضي|ترتيب|مواعيد/,'الروتين والتنظيم نقطة واضحة ممكن تتحسن.','غيّري حاجة واحدة بس في روتين الصبح أو المساء.']];
+const GEN={lo:'مفيش كلام كفاية أقدر أقرا منه، فهكتفي بالرقم: الفترة دي ممكن تكون صعبة، ومش لازم تعملي كل حاجة مرة واحدة.',mi:'مفيش كلام كفاية أقدر أقرا منه، فهكتفي بالرقم: إنتِ في منتصف الطريق، وده كفاية كبداية.',hi:'مفيش كلام كفاية أقدر أقرا منه، فهكتفي بالرقم: الجانب ده بيدّيكي راحة، فخدي لحظة تقدّريه.'};
+const band=r=>r<=4?'lo':r<=7?'mi':'hi';
+const norm=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const h=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const KEY='lifeaudit-rayan-v1';
+const fresh=()=>({p:0,r:Array(8).fill(0),t:{},pr:[],f2:'',f3:'',tp:['','','']});
+let S=fresh(),resumed=false,err='',askRestart=false,copied='';
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.r){S=Object.assign(fresh(),x);resumed=S.p>0&&S.p<18}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const T=(c,k)=>S.t[c+k]||'';
+const catText=c=>['g','m','c','f0','f1','f2'].map(k=>T(c,k)).join(' ');
+function themes(c){const t=norm(catText(c));return t.trim().length<4?[]:TH.filter(x=>x[0].test(t))}
+function reflect(c){const r=S.r[c],b=band(r),th=themes(c),hasTxt=catText(c).trim().length>=4;
+ let o=OP[b][(r+c)%2].replace('{n}',C[c].n)+` (${r}/10)`;
+ let body=hasTxt?(th.length?th.slice(0,2).map(x=>x[1]).join(' '):'شكراً إنك كتبتي، وكلامك محتاج وقتك إنتِ عشان تفهمي منه أكتر مما أقدر أقرا من بره.'):GEN[b];
+ if(hasTxt&&T(c,'c').trim().length>3)body+=` وإنك فكّرتي تغيّري حاجة محددة معناه إن عندك بوصلة واضحة.`;
+ return{o,body,act:th.length?th[0][2]:C[c].a}}
+function pris(){const s=[...S.pr];return s}
+function build(){
+ const idx=[...Array(8).keys()],sorted=[...idx].sort((a,b)=>S.r[b]-S.r[a]);
+ const strong=sorted.slice(0,2),weak=sorted.slice(-2).reverse();
+ const P=pris();const focus=(P.length?P:weak).slice(0,3);
+ let ov=[];
+ if(P.length)ov.push('اخترتي إن أهم جوانب الفترة الجاية هي: '+P.map(c=>C[c].n).join('، ')+'. ودي اختياراتك إنتِ، مش مجرد أقل الدرجات.');
+ else ov.push('إنتِ ما اخترتيش أولويات، فهنقترح نبدأ بالجوانب اللي محتاجة اهتمام أكتر، وإنتِ اللي تقرري.');
+ const hiP=P.filter(c=>S.r[c]>=8),loP=P.filter(c=>S.r[c]<=4);
+ if(loP.length)ov.push('في '+loP.map(c=>C[c].n).join('، ')+' الرقم واطي والاهتمام عالي، ودي مساحة تستاهل رفق مش ضغط.');
+ if(hiP.length)ov.push('وفي '+hiP.map(c=>C[c].n).join('، ')+' إنتِ راضية أصلاً، فالتركيز هنا ممكن يبقى إنك تحافظي مش إنك تصلحي.');
+ if(S.f2.trim().length>3)ov.push('بتشوفي إن تحسين «'+S.f2.trim()+'» ممكن يفرق في باقي حياتك، وده خيط يستاهل تمسكيه.');
+ if(S.f3.trim().length>3)ov.push('وفي نفس الوقت مش عايزة تخسري «'+S.f3.trim()+'»، فخلي ده معيار لأي تغيير: لو بيهدد ده، يبقى بطّئي.');
+ ov.push('تقدمك مش لازم يبقى كبير؛ خطوة صغيرة بتحصل أحسن من خطة مثالية مش بتحصل.');
+ const steps=focus.map(c=>({c,t:reflect(c).act}));
+ const prompts=[];focus.forEach(c=>{prompts.push(`${C[c].n}: ${C[c].b[0]}`);prompts.push(`${C[c].n}: ${C[c][band(S.r[c])]}`)});
+ prompts.push('إيه اللي مش عايزة تخسريه وإنتِ بتحاولي تتطوري، وإزاي تحميه؟');
+ const tp=S.tp.filter(x=>x.trim());
+ return{strong,weak,ov,steps,prompts,tp,refl:idx.map(reflect)}}
+function radar(){const cx=170,cy=170,R=110,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/4;return[cx+Math.cos(a)*R*v/10,cy+Math.sin(a)*R*v/10]};
+ let s='<svg viewBox="0 0 340 340" style="width:100%;max-width:380px;display:block;margin:auto" role="img" aria-label="عجلة الحياة">';
+ [2,4,6,8,10].forEach(v=>s+=`<polygon points="${C.map((_,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`);
+ C.forEach((_,i)=>s+=`<line x1="${cx}" y1="${cy}" x2="${pt(i,10)[0]}" y2="${pt(i,10)[1]}" stroke="var(--line)"/>`);
+ s+=`<polygon points="${C.map((_,i)=>pt(i,S.r[i]).join(',')).join(' ')}" fill="var(--pink)" fill-opacity=".6" stroke="var(--bur)" stroke-width="2"/>`;
+ C.forEach((c,i)=>{const[x,y]=pt(i,S.r[i]),[lx,ly]=pt(i,12.6);s+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--bur)"/><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14" fill="var(--br)">${c.e} ${S.r[i]}</text>`});
+ return s+'</svg>'}
+function plain(){const B=build();let t='🌿 The Life Audit – Rayan Lotfy\n\nنظرة على حياتي دلوقتي:\n'+C.map((c,i)=>`• ${c.n}: ${S.r[i]}/10`).join('\n');
+ t+='\n\nأقوى جوانب: '+B.strong.map(i=>C[i].n).join('، ')+'\nجوانب محتاجة اهتمام أكتر: '+B.weak.map(i=>C[i].n).join('، ');
+ t+='\n\nتأمل عام:\n'+B.ov.join('\n');
+ if(B.tp.length)t+='\n\nأهم 3 حاجات: '+B.tp.join('، ');
+ t+='\n\nخطوات صغيرة:\n'+B.steps.map(s=>`• ${s.t}`).join('\n')+'\n\nأسئلة للكتابة:\n'+B.prompts.map(p=>'• '+p).join('\n');return t}
+function go(d){err='';const p=S.p+d;
+ if(d>0&&S.p>=1&&S.p<=16&&(S.p-1)%2===0&&!S.r[(S.p-1)>>1]){err='اختاري رقم من ١ لـ ١٠ الأول، عشان نقدر نكمل سوا.';return render()}
+ S.p=Math.max(0,Math.min(18,p));resumed=false;save();render();scrollTo({top:0,behavior:'smooth'})}
+function bindTA(){document.querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{const k=el.dataset.k;if(k==='f2'||k==='f3')S[k]=el.value;else if(k[0]==='p')S.tp[+k[1]]=el.value;else S.t[k]=el.value;save()})}
+function ta(c,k,q,ph){return`<label for="${c+k}">${q}</label><textarea id="${c+k}" data-k="${c+k}" placeholder="${ph}">${h(T(c,k))}</textarea>`}
+function render(){const A=document.getElementById('app'),p=S.p;let H='';
+ const prog=`<div class="no-print"><div class="bar"><i style="width:${p/18*100}%"></i></div><div class="tag">${p===0?'':p<17?`القسم ${((p-1)>>1)+1} من 8`:p===17?'الخطوة الأخيرة':'خلصتي 🎉'}</div></div>`;
+ if(p===0){H=`<div class="card"><div class="tag">Rayan Lotfy</div><h1>The Life Audit<br>جلسة صدق مع نفسك</h1><p>«Find joy in the simple things, and life will always be fulfilling.»</p>
+ <p>هنعدّي سوا على 8 جوانب في حياتك، وفي كل جانب هتقيّمي إحساسك وتكتبي بصراحة، وهنسألك أسئلة تناسب إجاباتك. مفيش إجابة صح أو غلط، ومفيش رقم يعني إنك فاشلة. الرقم مجرد صورة للحظة دي. خدي 15–25 دقيقة، ومكان هادي، وكوباية حاجة دافية ☕</p>
+ <div class="note">🔒 إجاباتك بتتحفظ في متصفحك بس على جهازك، ومش بتتبعت لأي سيرفر. لو مسحتي بيانات المتصفح ممكن التقدم المحفوظ يتمسح.</div>
+ ${resumed?`<div class="note">لقينا تقدّم محفوظ من المرة اللي فاتت 🌸</div>`:''}
+ <div class="nav"><button class="btn" onclick="go(1)">${resumed?'كمّلي من حيث وقفتي':'يلا نبدأ'}</button>${resumed?`<button class="btn s" onclick="S=fresh();resumed=false;save();go(1)">ابدأي من جديد</button>`:''}</div></div>`}
+ else if(p<=16){const c=(p-1)>>1,ph=(p-1)%2,X=C[c],r=S.r[c];
+ if(!ph){H=`<div class="card"><h2>${X.e} ${X.n}</h2>
+ <label>لو هتقيّمي الجانب ده من حياتك دلوقتي، هتديه كام من 10؟</label><div class="tag">1 = مش راضية عنه خالص · 10 = راضية عنه جداً</div>
+ <div class="sc">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${r===n?'on':''}" onclick="S.r[${c}]=${n};err='';save();render()" aria-label="${n}">${n}</button>`).join('')}</div>${err?`<div class="err">${err}</div>`:''}
+ ${ta(c,'g','إيه الحاجات اللي ماشية كويس في الجانب ده من حياتك؟','اكتبي أي حاجة صغيرة أو كبيرة بتحسي إنها كويسة…')}
+ ${ta(c,'m','إيه اللي مضايقك أو حاسة إنه ناقص في الجانب ده؟','اكتبي بحرية، مفيش حد هيحكم عليكي…')}
+ ${ta(c,'c','لو تقدري تغيّري حاجة واحدة في الجانب ده، تحبي تكون إيه؟','حاجة واحدة بس، حتى لو بسيطة…')}</div>`}
+ else{const q=[X.b[0],X.b[1],X[band(r)]];H=`<div class="card"><h2>${X.e} كمان شوية أسئلة</h2><p class="tag">اخترناها على حسب إجاباتك (${r}/10). تقدري تسيبي أي سؤال فاضي.</p>${q.map((x,i)=>ta(c,'f'+i,x,'اكتبي اللي يجي في بالك، أو عدّي السؤال…')).join('')}</div>`}
+ H+=`<div class="nav no-print"><button class="btn s" onclick="go(-1)">رجوع</button><button class="btn" onclick="go(1)">${p===16?'آخر خطوة':'التالي'}</button></div>`}
+ else if(p===17){H=`<div class="card"><h2>🌙 كلمتين أخيرين</h2>
+ <label>أنهي جوانب في حياتك حاسة إنها أهم حاجة بالنسبالك الفترة الجاية؟</label><div class="chips">${C.map((c,i)=>`<button class="chip ${S.pr.includes(i)?'on':''}" onclick="S.pr=S.pr.includes(${i})?S.pr.filter(x=>x!==${i}):[...S.pr,${i}];save();render()">${c.e} ${c.n}</button>`).join('')}</div>
+ <label for="f2">إيه أكتر جانب لو اتحسن، ممكن يفرق معاكي في باقي جوانب حياتك؟</label><textarea id="f2" data-k="f2" placeholder="مثلاً: لو نمت أحسن، كل حاجة هتبقى أسهل…">${h(S.f2)}</textarea>
+ <label for="f3">إيه جانب في حياتك مش عايزة تهمليه أو تخسريه وإنتِ بتحاولي تطوري نفسك؟</label><textarea id="f3" data-k="f3" placeholder="حاجة تحبي تحميها…">${h(S.f3)}</textarea>
+ <label>لو هتختاري 3 حاجات تركزي عليهم في الفترة الجاية، هيكونوا إيه؟</label>${[0,1,2].map(i=>`<input type="text" style="margin-bottom:8px" data-k="p${i}" value="${h(S.tp[i])}" placeholder="الحاجة رقم ${i+1}">`).join('')}</div>
+ <div class="nav no-print"><button class="btn s" onclick="go(-1)">رجوع</button><button class="btn" onclick="go(1)">شوفي نتيجتك</button></div>`}
+ else{const B=build();H=`<div class="card"><h2>🌸 نتيجتك</h2><p class="tag">دي صورة للحظة دي، مش حكم عليكي.</p>${radar()}</div>
+ <div class="card"><h3>نظرة على حياتك دلوقتي</h3>${C.map((c,i)=>`<div class="row"><span>${c.e} ${c.n}</span><b>${S.r[i]}/10</b></div>`).join('')}
+ <p><b>جوانب بتدّيكي راحة:</b> ${B.strong.map(i=>C[i].n).join('، ')}</p><p><b>جوانب ممكن تستاهل اهتمام أكتر:</b> ${B.weak.map(i=>C[i].n).join('، ')}</p><p class="tag">أقل رقم مش بالضرورة أهم أولوية؛ إنتِ اللي بتختاري.</p></div>
+ <div class="card"><h3>أولوياتك</h3>${S.pr.length?`<div class="chips">${S.pr.map(i=>`<span class="chip on">${C[i].e} ${C[i].n}</span>`).join('')}</div>`:'<p>لسه ما اخترتيش أولويات. تقدري ترجعي وتختاري.</p>'}${B.tp.length?`<p><b>أهم 3 حاجات:</b> ${B.tp.map(h).join('، ')}</p>`:''}</div>
+ <div class="card"><h3>تأمل شخصي</h3>${B.ov.map(x=>`<p>${h(x)}</p>`).join('')}<h3 style="margin-top:20px">جانب جانب</h3>${B.refl.map((x,i)=>`<div class="mini"><b>${C[i].e} ${C[i].n}</b><br>${h(x.o)} ${h(x.body)}</div>`).join('')}</div>
+ <div class="card"><h3>خطوات صغيرة</h3><ul>${B.steps.map(s=>`<li><b>${C[s.c].n}:</b> ${h(s.t)}</li>`).join('')}</ul></div>
+ <div class="card"><h3>أسئلة للكتابة في يوميّاتك</h3><ul>${B.prompts.map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>
+ <div class="nav no-print"><button class="btn s" onclick="go(-1)">تعديل إجاباتي</button><button class="btn" onclick="cp()">${copied||'نسخ النتيجة'}</button><button class="btn s" onclick="window.print()">طباعة / PDF</button><button class="btn s" onclick="askRestart=true;render()">ابدأي من جديد</button></div>
+ ${askRestart?`<div class="modal no-print">متأكدة؟ كل إجاباتك هتتمسح.<div class="nav"><button class="btn" onclick="S=fresh();askRestart=false;save();go(0)">أيوه، امسحي</button><button class="btn s" onclick="askRestart=false;render()">لأ</button></div></div>`:''}`}
+ A.innerHTML=prog+H;bindTA()}
+async function cp(){const t=plain();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e2){}}
+ copied=ok?'اتنسخت ✓':'مقدرناش ننسخ، حددي النص وانسخيه يدوي';render();setTimeout(()=>{copied='';render()},2500)}
+render();
+</script></body></html>
